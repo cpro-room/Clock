@@ -917,12 +917,16 @@ nextButton.addEventListener(
             return;
         }
 
-        if (!answerVisible) {
+   if (!answerVisible) {
 
-            answerDisplay.style.visibility = "visible";
-            answerVisible = true;
+    answerDisplay.style.visibility = "visible";
+    answerVisible = true;
 
-        } else {
+    if (bombActive) {
+        stopTimer();
+    }
+
+} else {
 
             questionNumber++;
             questionCount.textContent = questionNumber;
