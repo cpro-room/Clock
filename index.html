@@ -227,12 +227,8 @@ h1 {
 }
 
 #restartButton {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
     display: none;
-    margin: 0;
+    margin: 10px auto;
     padding: 12px 40px;
     min-width: 180px;
     white-space: nowrap;
@@ -242,7 +238,6 @@ h1 {
     color: white;
     font-size: 20px;
     cursor: pointer;
-    z-index: 10;
 }
 
 #restartButton.show {
@@ -413,13 +408,13 @@ h1 {
 
         <div id="explosion">💥</div>
 
-        <button
-            type="button"
-            id="restartButton">
-            もういちど
-        </button>
-
 <div class="answer-display" id="answerDisplay"></div>
+
+<button
+    type="button"
+    id="restartButton">
+    もういちど
+</button>
 
 <div class="controls">
 
@@ -856,16 +851,12 @@ function explodeClock() {
 
     setTimeout(() => {
 
-        clock.style.visibility =
-            "hidden";
-
-    }, 700);
-
-    setTimeout(() => {
-
         explosion.classList.remove(
             "show"
         );
+
+        answerDisplay.style.visibility =
+            "visible";
 
         restartButton.classList.add(
             "show"
@@ -877,7 +868,6 @@ function explodeClock() {
 
     }, 1000);
 }
-
 
 bombButton.addEventListener(
     "click",
